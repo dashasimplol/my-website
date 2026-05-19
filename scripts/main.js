@@ -1,18 +1,22 @@
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('Сайт полностью загружен');
-    
-    // Анимация для карточек
-    const cards = document.querySelectorAll('.feature-card');
-    cards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transition = `all 0.5s ease ${index * 0.1}s`;
-        
-        setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, 100);
+const images = [
+    "https://picsum.photos",
+    "https://picsum.photos",
+    "https://picsum.photos"
+];
+let currentIndex = 0;
+
+const imgElement = document.getElementById('gallery-img');
+const prevButton = document.getElementById('prev-btn');
+const nextButton = document.getElementById('next-btn');
+
+if (imgElement && prevButton && nextButton) {
+    prevButton.addEventListener('click', () => {
+        currentIndex = (currentIndex === 0) ? images.length - 1 : currentIndex - 1;
+        imgElement.src = images[currentIndex];
     });
-});
 
-
+    nextButton.addEventListener('click', () => {
+        currentIndex = (currentIndex === images.length - 1) ? 0 : currentIndex + 1;
+        imgElement.src = images[currentIndex];
+    });
+}

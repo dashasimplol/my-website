@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .gallery-container { text-align: center; margin-top: 50px; }
+        .gallery-container img { width: 500px; height: 350px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .nav-btn { background: #007bff; color: white; border: none; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 5px; margin: 20px 10px; }
+        .nav-btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="gallery-container">
+        <h1>Галерея изображений</h1>
+        <img id="gallery-img" src="https://picsum.photos" alt="Изображение">
+        <div>
+            <button id="prev-btn" class="nav-btn">◀ Назад</button>
+            <button id="next-btn" class="nav-btn">Вперед ▶</button>
+        </div>
+        <p><a href="../index.html">На главную</a></p>
+    </div>
+    <script src="../scripts/main.js"></script>
+</body>
+</html>
